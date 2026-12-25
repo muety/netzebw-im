@@ -28,7 +28,7 @@ METRICS = [
 
 
 def find_latest_csv(base_path: str = "out") -> Path:
-    return max(Path(base_path).glob("*.csv"), key=Path.stat)
+    return max(Path(base_path).glob("*.csv"), key=lambda p: Path.stat(p).st_mtime)
 
 
 def load(path: Path) -> dict[str, list[tuple[int, str, str]]]:
